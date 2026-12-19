@@ -98,7 +98,7 @@ h2 {
 }
 
 .portrait {
-  width: min(100%, 38rem);
+  width: min(100%, 30rem);
   margin: clamp(2.5rem, 6vw, 4rem) auto 0;
   /* Backdrop removed from the photo; the lower edge and sides fade into the page. */
   -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent), linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);

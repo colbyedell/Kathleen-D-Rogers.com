@@ -55,6 +55,7 @@ main { padding: 0 var(--gutter); }
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, #000 68%, transparent), linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
   mask-composite: intersect;
+  filter: grayscale(1) contrast(1.06);
 }
 
 h1 {
