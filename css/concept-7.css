@@ -194,6 +194,8 @@ img.logo { width: auto; max-width: 100%; height: var(--logo-h, 3rem); aspect-rat
   .hero h1 { font-size: clamp(2.5rem, 4.4vw, 4rem); }
   .roles { gap: 0.375rem; font-size: 1rem; }
   .hero-photo { max-height: min(86svh, 46rem); }
+  /* The photo fills only the right half above, so equal padding reads as a bigger gap on top. */
+  .statement { padding-top: calc(var(--section) * 0.82); }
   .feature { grid-template-columns: 1.45fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); max-width: 82rem; margin-inline: auto; }
   .credentials { columns: 2; column-gap: 4rem; border-top: 0; }
   .credentials li { break-inside: avoid; }
