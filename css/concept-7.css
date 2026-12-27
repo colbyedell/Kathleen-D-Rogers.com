@@ -174,7 +174,8 @@ cite { font-style: italic; }
 /* Organisation logos: one-colour files (white on transparent), sized by height */
 
 img.logo { width: auto; max-width: 100%; height: var(--logo-h, 3rem); aspect-ratio: auto; object-fit: contain; filter: brightness(0); }
-.programs img.logo { margin: 1.25rem 0 0.625rem; }
+/* Every logo sits centred in a slot of the same height, so the names below line up. */
+.programs img.logo { --slot: 3.25rem; --pad: calc((var(--slot) - var(--logo-h, var(--slot))) / 2); margin: calc(1.25rem + var(--pad)) 0 calc(0.625rem + var(--pad)); }
 
 /* LinkedIn link: official one-colour mark beside the word */
 

@@ -155,7 +155,8 @@ footer { padding: 1.5rem 0 2.5rem; border-top: 0.0625rem solid var(--rule); font
 
 img.logo { width: auto; max-width: 100%; height: var(--logo-h, 3rem); aspect-ratio: auto; object-fit: contain; }
 img.logo-on-dark { box-sizing: content-box; padding: 0.75rem 1rem; background: var(--midnight); }
-.programs img.logo { margin: 1rem 0 0.625rem; }
+/* Every logo sits centred in a slot of the same height, so the names below line up. */
+.programs img.logo { --slot: 3.25rem; --pad: calc((var(--slot) - var(--logo-h, var(--slot))) / 2); margin: calc(1rem + var(--pad)) 0 calc(0.625rem + var(--pad)); }
 .entry img.logo { margin-top: 0.75rem; }
 
 /* LinkedIn link: official one-colour mark beside the word */
