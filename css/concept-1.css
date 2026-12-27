@@ -158,7 +158,8 @@ cite { font-style: italic; }
 
 /* Books: one photograph of the stack; titles are read from the spines */
 
-.bookstack { width: 100%; max-width: 44rem; margin-top: 3rem; filter: grayscale(1) contrast(1.05); }
+/* The file is already black and white, converted so the yellow spine keeps its lettering. */
+.bookstack { width: 100%; max-width: 44rem; margin-top: 3rem; }
 
 /* Contact */
 
