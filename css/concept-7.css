@@ -1,0 +1,203 @@
+/* Concept 7: Loft. Concept 1 on a linen page, opening on the seated photograph. */
+
+:root {
+  --black: #17130f;
+  --smoke: #6b6259;
+  --smoke-pale: #e1d9cd;
+  --midnight: #101c38;
+  --white: #efe9e0;   /* linen, a shade lighter than the wall in the photograph */
+  --rule: #cfc5b7;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section: clamp(4.5rem, 11vw, 9rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p, ul, figure, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+a { color: var(--midnight); text-decoration-thickness: 0.0625rem; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 0.125rem; }
+a:focus-visible { outline: 0.125rem solid var(--midnight); outline-offset: 0.25rem; }
+
+.skip { position: absolute; left: -100rem; top: 0; padding: 0.75rem 1rem; background: var(--black); color: var(--white); }
+.skip:focus { left: 0; z-index: 10; }
+
+h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.label {
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+
+.meta { color: var(--smoke); font-size: 0.9375rem; }
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem var(--gutter);
+  font-size: 0.875rem;
+}
+
+.site-header a { color: var(--black); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.brand { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.site-header ul { display: flex; gap: 2rem; }
+.site-header .optional { display: none; }
+
+/* Hero */
+
+.hero {
+  display: grid;
+  gap: clamp(2rem, 6vw, 3rem);
+  padding: clamp(1.5rem, 5vw, 3rem) var(--gutter) 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 0.6rem + 5.6vw, 4rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.hero-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 72%; }
+
+/* Statement */
+
+.statement {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+  text-align: center;
+}
+
+.statement p {
+  font-size: clamp(1.375rem, 0.9rem + 2vw, 2.375rem);
+  font-weight: 300;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* Workshop */
+
+.feature { display: grid; gap: 2rem; padding: 0 var(--gutter); }
+.feature img, .programs img { filter: grayscale(1); }
+.feature-text { display: grid; gap: 1rem; align-content: center; justify-items: start; }
+.feature-text .label { margin-bottom: 0; }
+.feature-text > p:not(.label):not(.meta) { font-size: 1.125rem; }
+
+/* Interview: same layout as the workshop, with the station logo in the photo's place */
+
+.feature + .feature { margin-top: var(--section); }
+.feature-logo { display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--smoke-pale); }
+.feature-logo img.logo { width: min(64%, 28rem); height: auto; }
+
+/* Experience */
+
+.experience, .books { padding: var(--section) var(--gutter) 0; max-width: 82rem; margin: 0 auto; }
+
+.programs { display: grid; gap: 2.5rem; margin-top: 3rem; }
+.programs img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+.programs figcaption {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  font-weight: 300;
+}
+
+.programs a { color: var(--black); }
+
+.credentials { margin-top: clamp(3rem, 7vw, 5rem); border-top: 0.0625rem solid var(--rule); }
+.credentials li { padding: 1rem 0; border-bottom: 0.0625rem solid var(--rule); }
+cite { font-style: italic; }
+
+/* Books: one photograph of the stack; titles are read from the spines */
+
+.bookstack { width: 100%; max-width: 44rem; margin-top: 3rem; }
+
+/* Contact */
+
+.contact {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  margin-top: var(--section);
+  padding: var(--section) var(--gutter);
+  background: var(--midnight) linear-gradient(120deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 45%, rgb(255 255 255 / 0.04));
+  color: #fcfcfa;
+  text-align: center;
+}
+
+.contact a { color: #fcfcfa; }
+
+.site-footer { padding: 1.5rem var(--gutter); font-size: 0.8125rem; color: var(--smoke); text-align: center; }
+
+/* Organisation logos: one-colour files (white on transparent), sized by height */
+
+img.logo { width: auto; max-width: 100%; height: var(--logo-h, 3rem); aspect-ratio: auto; object-fit: contain; filter: brightness(0); }
+.programs img.logo { margin: 1.25rem 0 0.625rem; }
+
+/* LinkedIn link: official one-colour mark beside the word */
+
+.social { display: inline-flex; align-items: center; gap: 0.625rem; }
+.social img { width: 1.5rem; height: auto; aspect-ratio: auto; filter: none; }
+
+/* Wider screens */
+
+@media (min-width: 40em) {
+  .programs { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+}
+
+@media (min-width: 56em) {
+  .site-header .optional { display: block; }
+  .hero { grid-template-columns: 1fr minmax(0, 34rem); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); max-width: 82rem; margin-inline: auto; text-align: left; }
+  .hero h1 { font-size: clamp(2.5rem, 4.4vw, 4rem); }
+  .roles { gap: 0.375rem; font-size: 1rem; }
+  .hero-photo { max-height: min(86svh, 46rem); }
+  .feature { grid-template-columns: 1.45fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); max-width: 82rem; margin-inline: auto; }
+  .credentials { columns: 2; column-gap: 4rem; border-top: 0; }
+  .credentials li { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
